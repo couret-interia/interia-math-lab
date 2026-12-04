@@ -42,7 +42,7 @@ For corporate style rules, see `STYLE_GUIDE.md` and `STYLE_GUIDE_FR.md`.
 
 [🖼️ Results Gallery](https://couret-interia.github.io/interia-math-lab/#gallery)
 
-**Carnet pédagogique en français.** Sur seize sommets, le graphe des tours et celui de Shrikhande ont le même spectre. On peut les distinguer en comptant les groupes de quatre sommets deux à deux adjacents. [Lire le carnet et ses résultats](https://nbviewer.org/github/couret-interia/interia-math-lab/blob/e61462dd48acca9690fc10aab17190ddea737062/notebooks/tours_et_shrikhande.ipynb) · [Ouvrir dans Google Colab](https://colab.research.google.com/github/couret-interia/interia-math-lab/blob/e61462dd48acca9690fc10aab17190ddea737062/notebooks/tours_et_shrikhande.ipynb).
+**Carnet pédagogique en français.** Sur seize sommets, le graphe des tours et celui de Shrikhande ont le même spectre. On peut les distinguer en comptant les groupes de quatre sommets deux à deux adjacents. [Lire le carnet et ses résultats](https://nbviewer.org/github/couret-interia/interia-math-lab/blob/e61462dd48acca9690fc10aab17190ddea737062/notebooks/tours_et_shrikhande.ipynb) · [Exécuter sans compte dans Basthon](https://notebook.basthon.fr/?from=https%3A%2F%2Fraw.githubusercontent.com%2Fcouret-interia%2Finteria-math-lab%2Fe61462dd48acca9690fc10aab17190ddea737062%2Fnotebooks%2Ftours_et_shrikhande.ipynb).
 
 <!-- Update this URL if you change the repo name. -->
 
