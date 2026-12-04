@@ -1,35 +1,30 @@
 name: Deploy GitHub Pages (Math Lab)
 
 on:
-  push:
-    branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 permissions:
   contents: read
 
 jobs:
   verify-data:
-    name: Verify the published counts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: "3.12"
-      - name: Recompute and compare the CSV
+      - name: Regenerate and compare the finite enumeration
         run: |
-          python pages/trois-residus/compter.py > "$RUNNER_TEMP/decomptes.csv"
-          diff -u pages/trois-residus/decomptes.csv "$RUNNER_TEMP/decomptes.csv"
-
+          python3 pages/trois-residus/compter.py > /tmp/decomptes.csv
+          diff -u pages/trois-residus/decomptes.csv /tmp/decomptes.csv
+      - name: Regenerate and compare cyclic profiles
+        run: |
+          python3 pages/trois-residus/fibres/check_fibres.py --max-n 96 > "$RUNNER_TEMP/fibres-3-96.csv"
+          diff -u pages/trois-residus/fibres/fibres-3-96.csv "$RUNNER_TEMP/fibres-3-96.csv"
   deploy:
-    if: github.event_name != 'pull_request'
     needs: verify-data
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,9 +35,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Configure GitHub Pages
+      - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Upload site
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: ./pages
