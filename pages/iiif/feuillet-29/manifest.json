@@ -1,0 +1,160 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://couret-interia.github.io/interia-math-lab/iiif/feuillet-29/manifest.json",
+  "type": "Manifest",
+  "label": {
+    "fr": [
+      "Bernard Couret, feuillet 29 — Nombres jumeaux"
+    ],
+    "en": [
+      "Bernard Couret, folio 29 — Twin numbers"
+    ]
+  },
+  "summary": {
+    "fr": [
+      "Feuillet manuscrit sans date. Sous la mention « Nombres jumeaux », Bernard Couret indique le passage de la série 29 à la série 1 au rang suivant."
+    ],
+    "en": [
+      "An undated manuscript page. Under the heading “Nombres jumeaux”, Bernard Couret places series 1 one rank ahead of series 29."
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "fr": [
+          "Auteur du manuscrit"
+        ],
+        "en": [
+          "Manuscript creator"
+        ]
+      },
+      "value": {
+        "none": [
+          "Bernard Couret"
+        ]
+      }
+    },
+    {
+      "label": {
+        "fr": [
+          "Cote et pagination"
+        ],
+        "en": [
+          "Shelfmark and pagination"
+        ]
+      },
+      "value": {
+        "fr": [
+          "BC-SP-005, quatrième scan, page numérique 32, feuillet manuscrit 29."
+        ],
+        "en": [
+          "BC-SP-005, fourth scan, digital page 32, handwritten folio 29."
+        ]
+      }
+    },
+    {
+      "label": {
+        "fr": [
+          "Date"
+        ],
+        "en": [
+          "Date"
+        ]
+      },
+      "value": {
+        "fr": [
+          "Sans date"
+        ],
+        "en": [
+          "Undated"
+        ]
+      }
+    }
+  ],
+  "rights": "http://creativecommons.org/licenses/by/4.0/",
+  "requiredStatement": {
+    "label": {
+      "fr": [
+        "Crédit de reproduction"
+      ],
+      "en": [
+        "Image credit"
+      ]
+    },
+    "value": {
+      "none": [
+        "Bernard Couret, fonds familial Couret"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://www.couretunification.fr/fonds-bernard-couret/feuillet-29/",
+      "type": "Text",
+      "label": {
+        "fr": [
+          "Notice du fonds familial"
+        ],
+        "en": [
+          "Family collection catalogue entry"
+        ]
+      },
+      "format": "text/html",
+      "language": [
+        "fr"
+      ]
+    }
+  ],
+  "rendering": [
+    {
+      "id": "https://www.couretunification.fr/wp-content/uploads/2026/08/manuscrits-bernard-couret-scan4_page-0032.jpg",
+      "type": "Image",
+      "label": {
+        "fr": [
+          "Télécharger la reproduction originale"
+        ],
+        "en": [
+          "Download the original reproduction"
+        ]
+      },
+      "format": "image/jpeg"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://couret-interia.github.io/interia-math-lab/iiif/feuillet-29/canvas/p1",
+      "type": "Canvas",
+      "label": {
+        "fr": [
+          "Feuillet 29"
+        ],
+        "en": [
+          "Folio 29"
+        ]
+      },
+      "width": 1240,
+      "height": 1754,
+      "items": [
+        {
+          "id": "https://couret-interia.github.io/interia-math-lab/iiif/feuillet-29/page/p1",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://couret-interia.github.io/interia-math-lab/iiif/feuillet-29/annotation/p1",
+              "type": "Annotation",
+              "motivation": "painting",
+              "target": "https://couret-interia.github.io/interia-math-lab/iiif/feuillet-29/canvas/p1",
+              "body": {
+                "id": "https://couret-interia.github.io/interia-math-lab/iiif/feuillet-29/feuillet-29.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 1240,
+                "height": 1754
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
