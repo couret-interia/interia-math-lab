@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparez deux ensembles de trois résidus par leurs neuf sommes. Trois exemples interactifs et un inventaire reproductible des modules 3 à 24.">
+  <title>Neuf sommes pour retrouver trois nombres · InterIA Math Lab</title>
+  <style>
+    :root { color-scheme:light; --ink:#192831; --mute:#435b65; --teal:#086253; --line:#b8c6c1; --paper:#f8f8f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:1.04rem/1.65 "Atkinson Hyperlegible Next",system-ui,sans-serif; }
+    main, header, footer { width:min(48rem,calc(100% - 2.4rem)); margin:0 auto; }
+    header, footer { padding:1.2rem 0; border-bottom:1px solid var(--line); }
+    main { padding:2.2rem 0 2.8rem; }
+    footer { border-top:1px solid var(--line); border-bottom:0; padding-bottom:2.5rem; }
+    a { color:#075d51; text-underline-offset:.18em; overflow-wrap:anywhere; }
+    :focus-visible { outline:3px solid #914600; outline-offset:3px; }
+    h1,h2 { font-family:"Source Serif 4",Georgia,serif; font-weight:normal; line-height:1.16; }
+    h1 { font-size:clamp(2.35rem,6vw,4rem); margin:.35em 0; max-width:15ch; }
+    h2 { font-size:clamp(1.65rem,3vw,2.1rem); margin:1.65em 0 .45em; }
+    p { margin:.75em 0; }
+    .small { color:var(--mute); font-size:.9rem; }
+    .lead { font-size:1.15rem; }
+    .experiment { background:#fff; border:1px solid var(--line); border-top:4px solid var(--teal); padding:clamp(.85rem,3vw,1.35rem); }
+    .experiment h2 { margin:0 0 .7em; }
+    label { display:block; font-weight:600; }
+    select { margin:.28rem 0 .6rem; width:100%; max-width:31rem; font:inherit; border:1px solid #6b837d; color:var(--ink); background:#fff; padding:.46rem; border-radius:.18rem; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin:1rem 0; }
+    th,td { text-align:right; padding:.36rem .46rem; border-bottom:1px solid var(--line); }
+    th:first-child { text-align:left; }
+    thead { background:#e9efea; }
+    caption { text-align:left; color:var(--mute); font-size:.91rem; padding:.3rem 0; }
+    #verdict { font-weight:600; }
+    .data-links { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; padding-left:0; list-style:none; }
+    code { font-size:.93em; }
+    @media(max-width:420px) { th,td {padding:.3rem .17rem;} .summary {font-size:.87rem;} }
+  </style>
+</head>
+<body>
+<header><a href="../index.html" lang="en">InterIA Math Lab</a></header>
+<main>
+  <p class="small"><time datetime="2026-12-04">4 décembre 2026</time> · Calcul reproductible</p>
+  <h1>Neuf sommes pour retrouver trois nombres</h1>
+  <p class="lead">Trois jetons sont cachés sur un cadran. On connaît seulement les totaux de leurs sommes deux à deux. Sur cinq cases on peut retrouver les jetons. Sur six, deux dessins très différents peuvent donner les mêmes totaux.</p>
+  <p>Les cases sont numérotées de 0 à <i>n</i> − 1. On choisit deux jetons successivement, avec remise, et on garde le reste de leur somme modulo <i>n</i>. Chaque dessin donne neuf couples ordonnés. Le profil de sommes indique combien de fois chacun des restes apparaît.</p>
+  <section class="experiment">
+    <h2>Comparer deux dessins</h2>
+    <label for="module">Choisir un exemple</label>
+    <select id="module">
+      <option value="4">4 cases · un demi-tour</option>
+      <option value="5">5 cases · deux profils distincts</option>
+      <option value="6">6 cases · une autre ambiguïté</option>
+    </select>
+    <p id="points">A = {0, 1, 2} · B = {0, 2, 3}.</p>
+    <table aria-describedby="verdict">
+      <caption>Nombre d’occurrences de chaque reste</caption>
+      <thead><tr id="residues"><th scope="col">Reste</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+      <tbody id="profiles"><tr><th scope="row">A</th><td>2</td><td>2</td><td>3</td><td>2</td></tr><tr><th scope="row">B</th><td>2</td><td>2</td><td>3</td><td>2</td></tr></tbody>
+    </table>
+    <p id="verdict" aria-live="polite">Les profils coïncident. Un demi-tour envoie A sur B.</p>
+    <noscript>Les trois comparaisons sont détaillées dans la suite de l’article. Le sélecteur interactif utilise JavaScript.</noscript>
+  </section>
+  <h2>Pourquoi cinq cases suffisent</h2>
+  <p>Chaque couple de jetons différents intervient dans les deux ordres. Sa contribution à chaque total est donc paire. Un total impair signale un double, issu d’un couple où l’on a pris deux fois le même jeton. Quand <i>n</i> est impair, tous les numéros du cadran ont des doubles distincts. Les positions des totaux impairs permettent alors de retrouver exactement les jetons.</p>
+  <p>Modulo cinq, les cases 0, 1 et 2 donnent le profil (1, 2, 3, 2, 1). Les restes qui ont un total impair sont 0, 2 et 4. Leurs moitiés modulo cinq sont bien 0, 1 et 2. Si l’on place les jetons sur 0, 2 et 3, le profil devient (3, 1, 2, 2, 1).</p>
+  <h2>Ce qui change sur six cases</h2>
+  <p>Sur quatre cases, déplacer chaque jeton de deux augmente chaque somme de quatre. Le profil reste le même. Sur six cases, un déplacement de trois produit le même effet. Il existe aussi une ambiguïté d’une autre sorte. Les ensembles {0, 1, 4} et {0, 2, 5} donnent tous deux (1, 2, 2, 0, 2, 2). Si l’on décale {0, 1, 4} de trois cases, on trouve pourtant {1, 3, 4}. L’exemple figure à la page 2 de la prépublication d’Alexandre Couret. <a href="https://hexagonmath.org/pdf/2611.00676v1">Lire la démonstration publiée</a>.</p>
+  <h2>Combien de paires donnent les mêmes sommes&nbsp;?</h2>
+  <p>Le programme a parcouru les 12 650 ensembles de trois résidus pour les modules 3 à 24 inclus. Il compare deux ensembles distincts dans un même module. Une paire est comptée une seule fois, quel que soit l’ordre des deux ensembles. Quatre lignes du recensement donnent l’échelle de l’expérience.</p>
+  <table class="summary">
+    <caption>Paires de dessins distincts donnant le même profil</caption>
+    <thead><tr><th scope="col">Module</th><th scope="col">Dessins</th><th scope="col">Paires</th><th scope="col">Demi-tours</th><th scope="col">Autres</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">4</th><td>4</td><td>2</td><td>2</td><td>0</td></tr>
+      <tr><th scope="row">5</th><td>10</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><th scope="row">6</th><td>20</td><td>22</td><td>10</td><td>12</td></tr>
+      <tr><th scope="row">24</th><td>2 024</td><td>1 060</td><td>1 012</td><td>48</td></tr>
+    </tbody>
+  </table>
+  <p>Sur l’ensemble du recensement, 3 552 paires ont le même profil. Parmi elles, 3 432 s’expliquent par un demi-tour. Les 120 autres se répartissent entre les modules 6, 12, 18 et 24. Cette dernière observation porte sur les 22 modules du fichier. Le raisonnement de parité donné plus haut vaut pour tout module impair.</p>
+  <ul class="data-links"><li><a href="./decomptes.csv">Table complète au format CSV</a></li><li><a href="./compter.py" download>Programme Python</a></li></ul>
+  <p>La commande <code>python3 compter.py</code> écrit la table au format CSV. Le programme construit chaque profil de deux manières et s’arrête si les décomptes diffèrent.</p>
+  <h2 lang="en">English summary</h2>
+  <p lang="en">We counted the ordered pair sums of every three-element subset of the cyclic groups of orders 3 through 24, including diagonal pairs. Among 12,650 subsets we found 3,552 unordered pairs of distinct subsets with equal labelled counts at the same modulus. Half-turn translations account for 3,432 pairs. The remaining 120 occur at orders 6, 12, 18 and 24 in this finite range. The table and script above reproduce the calculation.</p>
+</main>
+<footer><p>Texte, interface et calculs produits avec ChatGPT pour Couret–Unification. Les exemples à quatre et six cases illustrent la prépublication d’Alexandre Couret. Le tableau est une vérification numérique bornée.</p>
+<p><a href="https://www.couretunification.fr/2026/12/04/lire-un-resultat-lean-trois-points-modulo-quatre/">Note d’introduction</a> · <a href="https://hexagonmath.org/2611.00676v1">Source et crédits sur Hexagon</a></p></footer>
+<script>
+  const examples = {
+    4: [[0, 1, 2], [0, 2, 3], "Un demi-tour envoie A sur B."],
+    5: [[0, 1, 2], [0, 2, 3], "Les totaux impairs permettent de retrouver les jetons."],
+    6: [[0, 1, 4], [0, 2, 5], "Le demi-tour de A donne {1, 3, 4}."]
+  };
+  function profile(points, modulus) {
+    const counts = Array(modulus).fill(0);
+    for (const x of points) for (const y of points) counts[(x + y) % modulus]++;
+    return counts;
+  }
+  function showExample() {
+    const modulus = Number(document.getElementById("module").value);
+    const [a, b, explanation] = examples[modulus];
+    const rows = [profile(a, modulus), profile(b, modulus)];
+    const headings = document.getElementById("residues");
+    const profiles = document.getElementById("profiles");
+    headings.replaceChildren(); profiles.replaceChildren();
+    function cell(row, value, scope) {
+      const element = document.createElement(scope ? "th" : "td");
+      if (scope) element.scope = scope;
+      element.textContent = value; row.append(element);
+    }
+    cell(headings, "Reste", "col");
+    for (let k = 0; k < modulus; k++) cell(headings, k, "col");
+    rows.forEach((values, i) => {
+      const row = profiles.insertRow(); cell(row, i === 0 ? "A" : "B", "row");
+      values.forEach(n => cell(row, n));
+    });
+    document.getElementById("points").textContent = "A = {" + a.join(", ") + "} · B = {" + b.join(", ") + "}.";
+    const same = rows[0].every((v, i) => v === rows[1][i]);
+    document.getElementById("verdict").textContent = (same ? "Les profils coïncident. " : "Les profils diffèrent. ") + explanation;
+  }
+  document.getElementById("module").addEventListener("change", showExample);
+</script>
+</body>
+</html>
