@@ -1,7 +1,7 @@
 # Current status / Statut actuel
 
 > **Exploratory and historical material — status clarification, 1 October 2026.** Spectral and λ-related experiments are not a proof of RH, a universal rigidity theorem or a validated general invariant. Reported historical numerical values require their precise data, pipeline and replay. Superseded global interpretations are not current claims. This does not withdraw independently stated finite arithmetic identities or finite normalisations. See [CURRENT_STATUS.md](CURRENT_STATUS.md) and the [current publications](https://www.couretunification.fr/publications-et-depots/).
-
+>
 > **Exploration et archives — clarification du 1er octobre 2026.** Les expériences spectrales et la ligne λ ne constituent ni preuve de RH, ni théorème de rigidité universelle, ni invariant général validé. Les valeurs historiques rapportées demandent données, protocole et rejeu identifiés. Les interprétations globales démotionnées ne sont pas des revendications actuelles. Les identités et normalisations finies justifiées séparément conservent leur propre portée. Voir [CURRENT_STATUS.md](CURRENT_STATUS.md) et les [publications actuelles](https://www.couretunification.fr/publications-et-depots/).
 
 ## Publications de référence
