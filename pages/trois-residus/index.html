@@ -25,6 +25,13 @@
     .experiment h2 { margin:0 0 .7em; }
     label { display:block; font-weight:600; }
     select { margin:.28rem 0 .6rem; width:100%; max-width:31rem; font:inherit; border:1px solid #6b837d; color:var(--ink); background:#fff; padding:.46rem; border-radius:.18rem; }
+    .scroll-table { overflow-x:auto; }
+    .custom-fields { display:flex; flex-wrap:wrap; gap:.75rem; margin:.6rem 0 1rem; }
+    .custom-fields label { font-size:.95rem; }
+    input,button { font:inherit; }
+    input { display:block; width:10rem; max-width:100%; padding:.35rem; }
+    button { padding:.4rem .8rem; cursor:pointer; }
+    summary { cursor:pointer; font-weight:600; }
     table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin:1rem 0; }
     th,td { text-align:right; padding:.36rem .46rem; border-bottom:1px solid var(--line); }
     th:first-child { text-align:left; }
@@ -51,12 +58,25 @@
       <option value="5">5 cases · deux profils distincts</option>
       <option value="6">6 cases · une autre ambiguïté</option>
     </select>
+    <details>
+      <summary>Essayer deux autres dessins</summary>
+      <form id="custom">
+        <p>Choisissez trois résidus distincts par dessin, entre 0 et le module moins un.</p>
+        <div class="custom-fields">
+          <label>Module (3 à 24)<input id="custom-modulus" type="number" min="3" max="24" required value="6"></label>
+          <label>Dessin A<input id="custom-a" required value="0, 1, 4"></label>
+          <label>Dessin B<input id="custom-b" required value="0, 2, 5"></label>
+        </div>
+        <button type="submit">Comparer les neuf sommes</button>
+        <p id="custom-error" role="alert"></p>
+      </form>
+    </details>
     <p id="points">A = {0, 1, 2} · B = {0, 2, 3}.</p>
-    <table aria-describedby="verdict">
+    <div class="scroll-table"><table aria-describedby="verdict">
       <caption>Nombre d’occurrences de chaque reste</caption>
       <thead><tr id="residues"><th scope="col">Reste</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
       <tbody id="profiles"><tr><th scope="row">A</th><td>2</td><td>2</td><td>3</td><td>2</td></tr><tr><th scope="row">B</th><td>2</td><td>2</td><td>3</td><td>2</td></tr></tbody>
-    </table>
+    </table></div>
     <p id="verdict" aria-live="polite">Les profils coïncident. Un demi-tour envoie A sur B.</p>
     <noscript>Les trois comparaisons sont détaillées dans la suite de l’article. Le sélecteur interactif utilise JavaScript.</noscript>
   </section>
@@ -96,9 +116,7 @@
     for (const x of points) for (const y of points) counts[(x + y) % modulus]++;
     return counts;
   }
-  function showExample() {
-    const modulus = Number(document.getElementById("module").value);
-    const [a, b, explanation] = examples[modulus];
+  function showComparison(a, b, modulus, explanation) {
     const rows = [profile(a, modulus), profile(b, modulus)];
     const headings = document.getElementById("residues");
     const profiles = document.getElementById("profiles");
@@ -114,11 +132,42 @@
       const row = profiles.insertRow(); cell(row, i === 0 ? "A" : "B", "row");
       values.forEach(n => cell(row, n));
     });
-    document.getElementById("points").textContent = "A = {" + a.join(", ") + "} · B = {" + b.join(", ") + "}.";
+    document.getElementById("points").textContent = "Modulo " + modulus + " · A = {" + a.join(", ") + "} · B = {" + b.join(", ") + "}.";
     const same = rows[0].every((v, i) => v === rows[1][i]);
     document.getElementById("verdict").textContent = (same ? "Les profils coïncident. " : "Les profils diffèrent. ") + explanation;
   }
-  document.getElementById("module").addEventListener("change", showExample);
+  const selector = document.getElementById("module");
+  const error = document.getElementById("custom-error");
+  function showExample() {
+    const modulus = Number(selector.value);
+    const [a, b, explanation] = examples[modulus];
+    error.textContent = "";
+    showComparison(a, b, modulus, explanation);
+  }
+  selector.addEventListener("change", showExample);
+  function readPoints(id, modulus) {
+    const tokens = document.getElementById(id).value.trim().split(/[,;\s]+/);
+    const points = tokens.map(Number);
+    if (tokens.length !== 3 || tokens.some(s => !/^\d+$/.test(s)) ||
+        points.some(n => n >= modulus) || new Set(points).size !== 3) {
+      throw Error("Chaque dessin doit contenir trois entiers distincts compris entre 0 et " + (modulus - 1) + ".");
+    }
+    return points.sort((a, b) => a - b);
+  }
+  document.getElementById("custom").addEventListener("submit", event => {
+    event.preventDefault();
+    try {
+      const modulus = Number(document.getElementById("custom-modulus").value);
+      if (!Number.isInteger(modulus) || modulus < 3 || modulus > 24) throw Error("Le module doit être un entier de 3 à 24.");
+      const a = readPoints("custom-a", modulus), b = readPoints("custom-b", modulus);
+      selector.selectedIndex = -1;
+      error.textContent = "";
+      showComparison(a, b, modulus, "Calcul pour les deux dessins saisis modulo " + modulus + ".");
+    } catch (problem) {
+      error.textContent = problem.message + " Le tableau conserve la dernière comparaison valide.";
+    }
+  });
+  showExample();
 </script>
 </body>
 </html>
