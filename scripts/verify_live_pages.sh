@@ -34,6 +34,12 @@ verify_file() {
     return 1
 }
 
+verify_file 'pages/index.html' ''
 verify_file 'pages/trois-residus/index.html' 'trois-residus/'
 verify_file 'pages/trois-residus/decomptes.csv' 'trois-residus/decomptes.csv'
+verify_file 'pages/trois-residus/fibres/index.html' 'trois-residus/fibres/'
 verify_file 'pages/trois-residus/fibres/fibres-3-96.csv' 'trois-residus/fibres/fibres-3-96.csv'
+verify_file 'pages/preuves/residus_jumeaux.lean' 'preuves/residus_jumeaux.lean'
+verify_file 'pages/preuves/lean-toolchain' 'preuves/lean-toolchain'
+verify_file 'pages/iiif/feuillet-29/manifest.json' 'iiif/feuillet-29/manifest.json'
+verify_file 'pages/iiif/feuillet-29/feuillet-29.jpg' 'iiif/feuillet-29/feuillet-29.jpg'
