@@ -26,6 +26,15 @@ jobs:
         run: |
           python3 pages/trois-residus/fibres/check_fibres.py --max-n 96 > "$RUNNER_TEMP/fibres-3-96.csv"
           diff -u pages/trois-residus/fibres/fibres-3-96.csv "$RUNNER_TEMP/fibres-3-96.csv"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test dependencies
+        run: |
+          python3 -m pip install playwright==1.65.3
+          python3 -m playwright install --with-deps chromium
+      - name: Test the gallery and interactive residue experiment
+        run: python3 scripts/check_browser.py
   deploy:
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
