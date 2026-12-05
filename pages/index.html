@@ -1,16 +1,97 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>InterIA Math Lab — Results Gallery</title>
-  </head>
-  <body>
-<aside style="padding:20px;border:3px solid #a16a1c;background:#fff8e8;color:#20252a"><strong>Status clarification — 1 October 2026.</strong> Exploratory historical experiments. No validated universal λ invariant or proof of RH is claimed. <a href="https://github.com/couret-interia/interia-math-lab/blob/main/CURRENT_STATUS.md">Current status</a> · <a href="https://www.couretunification.fr/publications-et-depots/">Current publications</a>.</aside>
-    <h1>InterIA Math Lab — Results Gallery</h1>
-    <p>This page can list key experimental results, figures and reports.</p>
-    <ul>
-      <li><a href="./trois-residus/">Neuf sommes pour retrouver trois nombres · interactive examples and data</a></li>
-      <li><a href="https://github.com/couret-interia/interia-math-lab/blob/main/reports/results_summary.md">Results summary</a></li>
-    </ul>
-  </body>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Expériences, données reproductibles et exercices Lean de Couret–Unification.">
+  <title>InterIA Math Lab — Galerie</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192831;
+      --teal: #086253;
+      --line: #b8c6c1;
+      --paper: #f8f8f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1.04rem/1.65 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+    header, main, footer { width: min(60rem, calc(100% - 2rem)); margin: auto; }
+    header { padding: clamp(2rem, 7vw, 4.5rem) 0 1.5rem; border-bottom: 1px solid var(--line); }
+    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: normal; line-height: 1.2; }
+    h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 4.4rem); }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.4rem; margin: 0; }
+    p { max-width: 65ch; }
+    a { color: var(--teal); text-underline-offset: .18em; overflow-wrap: anywhere; }
+    :focus-visible { outline: 3px solid #914600; outline-offset: 3px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: 1rem;
+    }
+    article { background: white; border: 1px solid var(--line); border-top: 4px solid var(--teal); padding: 1rem; }
+    article p { margin: .65rem 0; }
+    article ul { padding-inline-start: 1.15rem; margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.1rem 0 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>InterIA Math Lab</h1>
+    <p>Expériences interactives, données reproductibles et exercices de calcul fini du programme Couret–Unification.</p>
+    <a href="#gallery">Explorer la galerie</a>
+  </header>
+  <main>
+    <section id="gallery" aria-labelledby="gallery-title" tabindex="-1">
+      <h2 id="gallery-title">Galerie</h2>
+      <div class="cards">
+        <article>
+          <h3>Neuf sommes pour retrouver trois nombres</h3>
+          <p>Comparez les neuf sommes de deux triplets et explorez les résultats pour les modules 3 à 24.</p>
+          <ul>
+            <li><a href="./trois-residus/">Expérience interactive</a></li>
+            <li><a href="./trois-residus/decomptes.csv">Décomptes au format CSV</a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Triplets qui partagent les mêmes sommes</h3>
+          <p>Comptez les ensembles de trois résidus qui donnent un même multiensemble de sommes sur un cercle.</p>
+          <ul>
+            <li><a href="./trois-residus/fibres/" hreflang="en">Démonstration et calcul en anglais</a></li>
+            <li><a href="./trois-residus/fibres/fibres-3-96.csv">Table des modules 3 à 96</a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Les trente restes et les paires à distance deux</h3>
+          <p>Un exercice Lean sur le filtre modulo 30 et ses trois classes de départ admissibles.</p>
+          <ul>
+            <li><a href="./preuves/residus_jumeaux.lean">Code Lean compilable</a></li>
+            <li><a href="./preuves/lean-toolchain">Version du compilateur</a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Feuillet 29 de Bernard Couret</h3>
+          <p>Archives du manuscrit sur les nombres jumeaux, avec une notice bilingue de provenance.</p>
+          <ul>
+            <li><a href="./iiif/feuillet-29/feuillet-29.jpg">Consulter le feuillet</a></li>
+            <li><a href="./iiif/feuillet-29/manifest.json">Manifeste IIIF</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>La galerie réunit des résultats finis et des archives. Le statut des travaux sur
+      l’invariant λ et l’hypothèse de Riemann figure dans le registre du projet.
+      <a href="https://github.com/couret-interia/interia-math-lab/blob/main/CURRENT_STATUS.md">État actuel</a> ·
+      <a href="https://github.com/couret-interia/interia-math-lab/blob/main/reports/results_summary.md">Notes et résultats</a> ·
+      <a href="https://www.couretunification.fr/publications-et-depots/">Publications</a>
+    </p>
+  </footer>
+</body>
 </html>
