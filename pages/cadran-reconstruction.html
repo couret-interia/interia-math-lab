@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le cadran des quatre réponses · Couret–Unification</title>
+  <meta name="description" content="Explorer les sept relevés de sommes de 20 triplets modulo 6 et les distinguer avec deux sondes de présence. Calcul exact et autonome.">
+  <style>
+    :root{color-scheme:light;--ink:#172629;--muted:#415659;--paper:#f5f8f6;--rule:#cddad4;--accent:#125648;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;overflow-wrap:anywhere;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+    main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+    h1,h2,h3{line-height:1.16;letter-spacing:-.02em}
+    h1{font-size:clamp(2rem,6vw,4rem);max-width:17ch;margin:.3rem 0 .45rem}
+    h2{font-size:clamp(1.25rem,3vw,1.8rem);margin:0 0 .75rem}
+    h3{margin:.45rem 0 .65rem}
+    p{margin:.45rem 0 .8rem}
+    .lead{max-width:54ch;font-size:1.14rem}
+    .credit,.muted{color:var(--muted)}
+    input,select{font:inherit}
+    select{display:block;width:100%;min-width:0;margin:.18rem 0 .75rem;padding:.42rem .5rem;border:1px solid #718982;border-radius:.35rem;background:var(--white);color:var(--ink)}
+    a{color:var(--accent);text-decoration-thickness:.12em;text-underline-offset:.18em}
+    :focus-visible{outline:3px solid #ad4515;outline-offset:3px}
+    .controls,.panel{background:var(--white);border:1px solid var(--rule);border-radius:.7rem;padding:clamp(.85rem,2.5vw,1.45rem);margin-top:1.2rem}
+    .probes,.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .probe{min-width:0;margin:0;padding:.6rem .8rem 0;border:1px solid var(--rule);border-radius:.45rem}
+    legend,label{font-weight:650}
+    .counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;gap:.45rem;margin:.75rem 0;list-style:none}
+    .counts li{padding:.37rem .15rem;text-align:center;border-radius:.45rem;background:#e8f4ed;color:#173b34}
+    .counts strong,.counts span{display:block}
+    .counts span{font-size:.82rem}
+    table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    caption{text-align:left;font-weight:650;padding:.2rem 0}
+    th,td{border-bottom:1px solid var(--rule);text-align:left;padding:.35rem .25rem}
+    .group{background:#e8f4ed;border-left:4px solid var(--accent);padding:.6rem .75rem;margin:.8rem 0}
+    details summary{cursor:pointer;font-weight:650;color:var(--accent)}
+    .skip{position:absolute;left:.75rem;transform:translateY(-200%);background:var(--white);padding:.45rem}
+    .skip:focus{transform:translateY(0)}
+    code{font-size:.94em}
+    @media(max-width:44rem){.tables{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:27rem){.probes{grid-template-columns:minmax(0,1fr)}.counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}}
+    @media print{body,.panel,.controls{background:#fff}main{padding:0}.skip{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#experience">Aller à l’expérience</a>
+  <main>
+    <header>
+      <h1>Le cadran des quatre réponses</h1>
+      <p class="lead">Trois positions sont marquées sur un cadran à six cases. Le compteur révèle les sommes des marques. Deux questions peuvent-elles retrouver les positions&nbsp;?</p>
+      <p class="credit"><em>Rédaction intégrale et code produits par IA (OpenAI), à partir de sources citées.</em></p>
+    </header>
+    <details class="panel" open>
+      <summary>Contrat de l’expérience</summary>
+      <p>Les objets sont les ensembles <var>A</var> de trois positions distinctes parmi <code>0, 1, 2, 3, 4, 5</code>. Le relevé compte, pour chaque résidu <var>r</var>, les couples ordonnés <code>(x, y)</code> de <var>A</var> tels que <code>x + y</code> donne <var>r</var> modulo&nbsp;6. Les diagonales sont incluses. Une sonde demande si une position précise appartient à <var>A</var> et reçoit une réponse exacte.</p>
+    </details>
+    <div id="experience">
+      <section class="controls" aria-labelledby="titre-observation">
+        <h2 id="titre-observation">Choisir le relevé et les sondes</h2>
+        <label for="signature">Relevé des six compteurs</label>
+        <select id="signature" aria-describedby="aide-signature"></select>
+        <p id="aide-signature" class="muted">Les compteurs sont ordonnés du résidu 0 au résidu 5. Les 20 triplets produisent 7 relevés distincts.</p>
+        <ol class="counts" id="counts" aria-label="Compteurs par résidu"></ol>
+        <div class="probes">
+          <fieldset class="probe">
+            <legend>Première sonde</legend>
+            <label for="probe1">Position à vérifier</label>
+            <select id="probe1"></select>
+            <label for="answer1">La position est-elle marquée&nbsp;?</label>
+            <select id="answer1"><option value="">Réponse inconnue</option><option value="yes">Oui</option><option value="no">Non</option></select>
+          </fieldset>
+          <fieldset class="probe">
+            <legend>Deuxième sonde</legend>
+            <label for="probe2">Position à vérifier</label>
+            <select id="probe2"></select>
+            <label for="answer2">La position est-elle marquée&nbsp;?</label>
+            <select id="answer2"><option value="">Réponse inconnue</option><option value="yes">Oui</option><option value="no">Non</option></select>
+          </fieldset>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="titre-resultats">
+        <h2 id="titre-resultats">Lire les résultats</h2>
+        <p class="group" id="summary" role="status" aria-live="polite"></p>
+        <div class="tables">
+          <table>
+            <caption>Triplets compatibles avec les réponses données</caption>
+            <thead><tr><th scope="col">Triplet</th><th scope="col">Sonde 1</th><th scope="col">Sonde 2</th></tr></thead>
+            <tbody id="triplets"></tbody>
+          </table>
+          <table>
+            <caption>Répartition avant les deux réponses</caption>
+            <thead><tr><th scope="col">Sonde 1</th><th scope="col">Sonde 2</th><th scope="col">Triplets</th></tr></thead>
+            <tbody id="partitions"></tbody>
+          </table>
+        </div>
+        <p id="recommendation"></p>
+        <noscript><p>Le relevé 2, 2, 1, 2, 2, 0 laisse quatre triplets&nbsp;: {0, 1, 3}, {0, 3, 4}, {1, 2, 5} et {2, 4, 5}. Les positions 0 et 1 les distinguent. Activer JavaScript permet d’essayer d’autres relevés et réponses dans cette page.</p></noscript>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="titre-perimetre">
+      <h2 id="titre-perimetre">Pourquoi deux questions suffisent ici</h2>
+      <p>Pour le relevé initial <code>2, 2, 1, 2, 2, 0</code>, quatre ensembles restent possibles. Une question binaire seule produit au plus deux réponses. Les sondes des positions 0 et 1 donnent chacune des quatre paires de réponses une seule fois dans ce groupe. Deux questions sont donc nécessaires et suffisantes pour ce relevé et ce catalogue de sondes.</p>
+      <p>Le programme énumère intégralement les 20 ensembles, leurs neuf sommes et les quinze paires de sondes distinctes. Les conclusions portent sur ce cadran et sur des réponses sans erreur. La note STROBO fournit le contexte de reconstruction pour les supports de trois points dans les groupes abéliens. <a href="https://hexagonmath.org/2611.00676v1">Note STROBO, Hexagon v1</a> · <a href="https://www.couretunification.fr/alexandre-couret/">Alexandre Couret, présentation publique</a></p>
+    </section>
+  </main>
+  <script>
+    'use strict';
+    const positions = [0, 1, 2, 3, 4, 5];
+    const triplets = [];
+    for (const a of positions) {
+      for (const b of positions.slice(a + 1)) {
+        for (const c of positions.slice(b + 1)) triplets.push([a, b, c]);
+      }
+    }
+
+    function countSums(points) {
+      const counts = Array(positions.length).fill(0);
+      for (const left of points) {
+        for (const right of points) counts[(left + right) % positions.length]++;
+      }
+      return counts;
+    }
+
+    function readProbe(points, position) {
+      return points.includes(position) ? 'yes' : 'no';
+    }
+
+    const fibers = new Map();
+    for (const points of triplets) {
+      const key = countSums(points).join(',');
+      const compatible = fibers.get(key) ?? [];
+      compatible.push(points);
+      fibers.set(key, compatible);
+    }
+
+    const answers = ['yes', 'no'];
+    const labels = { yes: 'Oui', no: 'Non' };
+    const el = (id) => document.getElementById(id);
+    const signatureSelect = el('signature');
+    const probes = [el('probe1'), el('probe2')];
+    const observations = [el('answer1'), el('answer2')];
+
+    function element(tag, value) {
+      const node = document.createElement(tag);
+      node.textContent = value;
+      return node;
+    }
+
+    function options(select, choices) {
+      select.replaceChildren(...choices.map(([value, name]) => {
+        const node = element('option', name);
+        node.value = value;
+        return node;
+      }));
+    }
+
+    options(signatureSelect, [...fibers].sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, group]) => [key, key.replaceAll(',', ' · ') + ' — ' + group.length + ' triplet(s)']));
+    for (const probe of probes) options(probe, positions.map((position) => [String(position), position]));
+    signatureSelect.value = '2,2,1,2,2,0';
+    probes[0].value = '0';
+    probes[1].value = '1';
+
+    function row(header, values) {
+      const result = document.createElement('tr');
+      const first = element('th', header);
+      first.scope = 'row';
+      result.append(first, ...values.map((value) => element('td', value)));
+      return result;
+    }
+
+    function partition(group, first, second) {
+      const cells = new Map();
+      for (const a of answers) for (const b of answers) cells.set(a + ',' + b, 0);
+      for (const points of group) {
+        const key = readProbe(points, first) + ',' + readProbe(points, second);
+        cells.set(key, cells.get(key) + 1);
+      }
+      return cells;
+    }
+
+    function bestPair(group) {
+      let best = { first: 0, second: 1, largest: group.length };
+      for (const first of positions) {
+        for (const second of positions.slice(first + 1)) {
+          const largest = Math.max(...partition(group, first, second).values());
+          if (largest < best.largest) best = { first, second, largest };
+        }
+      }
+      return best;
+    }
+
+    function render() {
+      const values = probes.map((item) => Number(item.value));
+      const known = observations.map((item) => item.value);
+      const group = fibers.get(signatureSelect.value);
+      const remaining = group.filter((points) => known.every((answer, i) => !answer || readProbe(points, values[i]) === answer));
+      const cells = partition(group, ...values);
+      const largest = Math.max(...cells.values());
+      const best = bestPair(group);
+      el('counts').replaceChildren(...signatureSelect.value.split(',').map((count, i) => {
+        const node = document.createElement('li');
+        node.append(element('span', 'Résidu ' + i), element('strong', count));
+        return node;
+      }));
+      el('triplets').replaceChildren(...remaining.map((points) =>
+        row('{' + points.join(', ') + '}', values.map((value) => labels[readProbe(points, value)]))));
+      el('partitions').replaceChildren(...[...cells].map(([key, count]) => {
+        const [first, second] = key.split(',');
+        return row(labels[first], [labels[second], count]);
+      }));
+      el('summary').textContent = remaining.length === 0
+        ? 'Ces réponses sont incompatibles avec le relevé choisi.'
+        : group.length + ' triplet(s) avant les réponses. ' + remaining.length + ' après les réponses données.';
+      el('recommendation').textContent =
+        (values[0] === values[1] ? 'Les deux sondes portent sur la même position. ' : '') +
+        'Le pire cas des sondes choisies laisse ' + largest + ' triplet(s). Les positions ' + best.first +
+        ' et ' + best.second + ' en laissent au plus ' + best.largest + ', le minimum parmi les paires distinctes.';
+    }
+
+    signatureSelect.addEventListener('change', () => {
+      for (const observation of observations) observation.value = '';
+      render();
+    });
+    for (let i = 0; i < probes.length; i++) {
+      probes[i].addEventListener('change', () => {
+        observations[i].value = '';
+        render();
+      });
+      observations[i].addEventListener('change', render);
+    }
+    render();
+  </script>
+</body>
+</html>
