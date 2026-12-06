@@ -39,7 +39,7 @@ def check_browser():
                     expect(page.get_by_role("link", name="Explorer la galerie")).to_be_focused()
                     page.keyboard.press("Enter")
                     expect(page.locator("#gallery")).to_be_focused()
-                    expect(page.locator("#gallery article")).to_have_count(6)
+                    expect(page.get_by_role("link", name="Ouvrir l’explorateur interactif")).to_be_visible()
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                     page.get_by_role("link", name="Expérience interactive").click()
                     module = page.get_by_label("Choisir un exemple")
