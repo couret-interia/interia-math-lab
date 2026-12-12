@@ -52,3 +52,7 @@ For corporate style rules, see `STYLE_GUIDE.md` and `STYLE_GUIDE_FR.md`.
   <img src="https://img.shields.io/badge/licence-MIT-yellow.svg" alt="MIT">
   <img src="https://img.shields.io/badge/version-1.0.0-green.svg" alt="v1.0.0">
 </p>
+
+## Scientific project proposals
+
+[Engineering support for selected scientific projects](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique). This page provides a written contact route for questions, reproducible counterexamples and proposals to test software or formalisation methods.
